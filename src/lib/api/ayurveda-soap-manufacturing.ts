@@ -161,7 +161,7 @@ function splitNote(text: string): { description: string; note?: string } {
 
 export async function getAyurvedaSoapPage(): Promise<AyurvedaSoapPageData> {
   const { data } = await apiFetch<ApiResponse<AyurvedaSoapApiResponse>>(
-    "/pages/third-party-ayurveda-soap-manufacturing-in-india",
+    "/pages/ayurveda-soap-manufacturing",
     { revalidate: 3600, tags: ["ayurveda-soap-manufacturing"] },
   );
 
