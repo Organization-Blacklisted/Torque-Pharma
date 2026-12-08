@@ -20,6 +20,7 @@ export default function ScrollToFormButton({
     <SplitButton
       type="button"
       variant={variant}
+      labelClassName="text-left"
       onClick={() => document.getElementById("tpm-enquiry-form")?.scrollIntoView({ behavior: "smooth", block: "start" })}
     >
       {children}

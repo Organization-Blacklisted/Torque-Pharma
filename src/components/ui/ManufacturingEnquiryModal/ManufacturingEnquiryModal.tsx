@@ -60,7 +60,7 @@ export function EnquiryTriggerButton({ children, variant = "primary", className 
   }
 
   return (
-    <SplitButton type="button" onClick={openModal} variant={variant} className={className}>
+    <SplitButton type="button" onClick={openModal} variant={variant} className={className} labelClassName="text-left">
       {children}
     </SplitButton>
   );
