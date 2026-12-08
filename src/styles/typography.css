@@ -23,6 +23,6 @@
   --text-body-lg: clamp(1rem, 1.2vw, 1.125rem);
   --text-body-sm: clamp(0.875rem, 1vw, 1rem);
 
-  --text-eyebrow: 14px;
+  --text-eyebrow: clamp(0.875rem, 1vw, 1rem);
   --text-button: 0.875rem;
 }
