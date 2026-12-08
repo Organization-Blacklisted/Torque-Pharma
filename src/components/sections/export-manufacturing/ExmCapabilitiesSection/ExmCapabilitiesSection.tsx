@@ -48,7 +48,7 @@ export default function ExmCapabilitiesSection({
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
               </div>
-              <div className="p-8">
+              <div className="p-[clamp(20px,calc(0.9vw+15px),32px)]">
                 <p className="text-h5 font-medium text-primary">{item.title}</p>
                 <p className="mt-4 text-body text-primary/60">{item.description}</p>
                 {item.button && (
