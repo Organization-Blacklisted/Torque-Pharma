@@ -20,7 +20,10 @@ export default function ImageCycler({
   const [isSliding, setIsSliding] = useState(false);
   const slidingRef = useRef(false);
   const currentRef = useRef(current);
-  currentRef.current = current;
+
+  useEffect(() => {
+    currentRef.current = current;
+  }, [current]);
 
   useEffect(() => {
     if (count <= 1) return;

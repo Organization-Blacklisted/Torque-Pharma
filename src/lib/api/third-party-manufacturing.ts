@@ -37,7 +37,7 @@ type ThirdPartyManufacturingApiResponse = {
     tpm_capabilities_section: {
       tag: string;
       title: string;
-      items: { image: string; title: string; desc: string; button_text: string; button_link: string }[];
+      items: { image: string; title: string; desc: string; button_text: string | null; button_link: string | null }[];
     };
     tpm_white_label_section: {
       tag: string;
@@ -234,19 +234,21 @@ export async function getThirdPartyManufacturingPage(): Promise<ThirdPartyManufa
     capabilities: {
       eyebrow: capabilities.tag,
       title: sanitize(capabilities.title),
-      // The CMS button_link for both items is still the "#" placeholder, but
-      // unlike other dead-link buttons on this page, both real destinations
-      // already exist as of yesterday's build — point at them directly
-      // rather than hiding the button, matching on title since item order
-      // isn't guaranteed.
+      // When the CMS button_link is the "#" placeholder (or empty), fall back to the
+      // real page for that card, matched on title since item order and count aren't
+      // guaranteed (the CMS may hold 1-3 cards: Ayurveda, Soap, Export).
       items: capabilities.items.map((item) => {
-        const title = item.title.toLowerCase();
+        const title = (item.title ?? "").toLowerCase();
         const knownHref = title.includes("export")
           ? "/export-manufacturing-pharma-ayurveda"
-          : title.includes("ayurveda") || title.includes("soap")
+          : title.includes("ayurveda") && title.includes("soap")
             ? "/ayurveda-soap-manufacturing"
-            : null;
-        const href = item.button_link !== "#" ? item.button_link : knownHref;
+            : title.includes("soap")
+              ? "/soap-manufacturing"
+              : title.includes("ayurveda")
+                ? "/ayurveda-manufacturing"
+                : null;
+        const href = item.button_link && item.button_link !== "#" ? item.button_link : knownHref;
         return {
           image: item.image,
           title: item.title,

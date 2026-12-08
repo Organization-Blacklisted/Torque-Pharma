@@ -13,5 +13,8 @@ export interface ProductionSectionProps {
   trigger?: "click" | "hover";
   /** Which side the image panel sits on at the desktop (md+) two-column layout. Defaults to "right". */
   imagePosition?: "left" | "right";
+  /** Floor for the desktop two-column panel's height, in case the accordion's natural
+   * content height is shorter than the design calls for. Unset by default (content-driven height). */
+  panelMinHeight?: string;
   className?: string;
 }

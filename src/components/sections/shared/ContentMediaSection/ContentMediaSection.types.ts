@@ -18,4 +18,7 @@ export interface ContentMediaSectionProps extends ContentMediaData {
   headerClassName?: string;
   headingClassName?: string;
   descriptionClassName?: string;
+  /** Floor for the split-layout media panel's height, in case the text column's
+   * natural height is shorter than the design calls for. Defaults to "360px". */
+  mediaMinHeight?: string;
 }

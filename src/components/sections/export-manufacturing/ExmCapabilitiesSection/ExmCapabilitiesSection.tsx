@@ -12,24 +12,34 @@ export default function ExmCapabilitiesSection({
   items,
   className = "",
 }: ExmCapabilitiesSectionProps) {
+  const containerSize = items.length === 3 || items.length === 4 ? "wide" : "standard";
+  // A lone card is centred at the width one card would take in the 2-column layout,
+  // instead of sitting in the left half of an otherwise empty grid.
+  const gridColsClass =
+    items.length === 1
+      ? "sm:mx-auto sm:max-w-[calc(50%-var(--spacing-gutter)/2)]"
+      : items.length === 3
+        ? "sm:grid-cols-2 lg:grid-cols-3 sm:max-lg:[&>*:last-child]:col-span-2 sm:max-lg:[&>*:last-child]:mx-auto sm:max-lg:[&>*:last-child]:w-[calc(50%-var(--spacing-gutter)/2)]"
+        : items.length === 4
+          ? "sm:grid-cols-2 lg:grid-cols-4"
+          : "sm:grid-cols-2";
+  const imageAspectClass =
+    items.length === 3 ? "aspect-[544/330]" : items.length === 4 ? "aspect-[402/330]" : "aspect-[650/330]";
+
   return (
     <Section className={className}>
-      <Container size={items.length === 3 ? "wide" : "standard"}>
+      <Container size={containerSize}>
         <SectionHeader
           eyebrow={eyebrow}
           title={title}
           titleHtml
           align="center"
-          className="mx-auto mb-[var(--spacing-section-inner)] max-w-[1000px]"
+          className="mx-auto mb-[var(--spacing-section-inner)] max-w-[1600px]"
         />
-        <div
-          className={`grid grid-cols-1 gap-[var(--spacing-gutter)] ${
-            items.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"
-          }`}
-        >
-          {items.map((item) => (
-            <div key={item.title} className="overflow-hidden rounded-lg bg-white">
-              <div className={`relative w-full ${items.length === 3 ? "aspect-[544/330]" : "aspect-[650/330]"}`}>
+        <div className={`grid grid-cols-1 gap-[var(--spacing-gutter)] ${gridColsClass}`}>
+          {items.map((item, i) => (
+            <div key={`${item.title}-${i}`} className="overflow-hidden rounded-lg bg-white">
+              <div className={`relative w-full ${imageAspectClass}`}>
                 <Image
                   src={item.image}
                   alt={item.title}

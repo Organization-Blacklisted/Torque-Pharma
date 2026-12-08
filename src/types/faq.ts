@@ -7,7 +7,7 @@ export interface RawFaqSection {
   title?: string | null;
   sub_title?: string | null;
   desc?: string | null;
-  items: { title: string; desc: string }[];
+  items: { title: string; desc: string | null }[];
 }
 
 // Matches FaqSection's props exactly so pages can spread: <FaqSection {...faq} />

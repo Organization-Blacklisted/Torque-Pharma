@@ -13,9 +13,9 @@ export function toFaq(raw: RawFaqSection): FaqData {
     description: raw.desc ?? "",
     items: raw.items.map((item) => ({
       title: item.title,
-      content: item.desc.trim().startsWith("<")
-        ? sanitize(item.desc)
-        : sanitize(`<p>${item.desc}</p>`),
+      content: (item.desc ?? "").trim().startsWith("<")
+        ? sanitize(item.desc ?? "")
+        : sanitize(`<p>${item.desc ?? ""}</p>`),
     })),
   };
 }

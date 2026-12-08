@@ -12,6 +12,7 @@ export default function ProductionSection({
   items,
   trigger = "click",
   imagePosition = "right",
+  panelMinHeight,
   className = "",
 }: ProductionSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -74,9 +75,12 @@ export default function ProductionSection({
       </div>
 
       {/* Desktop two-column — md and above */}
-      <div className="hidden md:grid md:grid-cols-2 overflow-hidden rounded-lg bg-white/20">
+      <div
+        className="hidden md:grid md:grid-cols-2 overflow-hidden rounded-lg bg-white/20"
+        style={panelMinHeight ? { minHeight: panelMinHeight } : undefined}
+      >
         <div
-          className={`flex flex-col px-6 py-[10px] ${imagePosition === "left" ? "md:order-2" : "md:order-1"}`}
+          className={`flex flex-col justify-center px-6 py-[10px] ${imagePosition === "left" ? "md:order-2" : "md:order-1"}`}
           onMouseLeave={trigger === "hover" ? () => setActiveIndex(0) : undefined}
         >
           {items.map((item, i) => {

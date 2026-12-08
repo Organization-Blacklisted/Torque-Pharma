@@ -77,7 +77,10 @@ export default function WorldMap({ items, className = "" }: WorldMapProps) {
   const zoomInTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const zoomOutTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activeRef = useRef(0);
-  activeRef.current = activeIndex;
+
+  useEffect(() => {
+    activeRef.current = activeIndex;
+  }, [activeIndex]);
 
   const advance = useCallback(() => {
     const next = (activeRef.current + 1) % items.length;

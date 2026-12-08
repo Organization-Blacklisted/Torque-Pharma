@@ -10,7 +10,8 @@ function MediaBlock({
   media,
   layout,
   className = "",
-}: Pick<ContentMediaSectionProps, "media" | "layout"> & { className?: string }) {
+  minHeight = "360px",
+}: Pick<ContentMediaSectionProps, "media" | "layout"> & { className?: string; minHeight?: string }) {
   const isCentered = layout === "centered";
 
   if (media.type === "rotating") {
@@ -49,9 +50,10 @@ function MediaBlock({
         relative
         overflow-hidden
         rounded-lg
-        ${isCentered ? "aspect-[16/7] w-full" : "h-full min-h-[360px]"}
+        ${isCentered ? "aspect-[16/7] w-full" : "h-full"}
         ${className}
       `}
+      style={isCentered ? undefined : { minHeight }}
     >
       {media.type === "image" ? (
         <Image
@@ -115,6 +117,7 @@ export default function ContentMediaSection({
   headerClassName = "",
   headingClassName = "",
   descriptionClassName = "",
+  mediaMinHeight = "360px",
 }: ContentMediaSectionProps) {
   if (layout === "centered") {
     return (
@@ -158,7 +161,7 @@ export default function ContentMediaSection({
           grid area even on auto-sized tracks, but only for the item itself;
           an intermediate auto-height wrapper breaks that chain and the image
           collapses to its min-height instead of matching the text column. */}
-      <MediaBlock media={media} layout={layout} className={isLeft ? "md:order-1" : "md:order-2"} />
+      <MediaBlock media={media} layout={layout} className={isLeft ? "md:order-1" : "md:order-2"} minHeight={mediaMinHeight} />
 
       <div className={isLeft ? "md:order-2" : "md:order-1"}>
         {/* Description rendered manually — SectionHeader adds max-w-3xl which we don't want in a constrained column */}

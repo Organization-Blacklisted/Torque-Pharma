@@ -82,6 +82,8 @@ export const navItems: NavItem[] = [
         label: "Third-Party Manufacturing",
         href: "/third-party-manufacturing",
         children: [
+          { label: "Ayurveda Manufacturing", href: "/ayurveda-manufacturing" },
+          { label: "Soap Manufacturing", href: "/soap-manufacturing" },
           { label: "Export Manufacturing (Pharma & Ayurveda)", href: "/export-manufacturing-pharma-ayurveda" },
         ],
       },

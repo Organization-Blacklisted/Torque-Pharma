@@ -18,6 +18,7 @@ const ManufacturingEnquiryContext = createContext<(() => void) | null>(null);
 export default function ManufacturingEnquiryProvider({
   pageName,
   pageUrl,
+  submitAction,
   children,
 }: ManufacturingEnquiryProviderProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -42,6 +43,7 @@ export default function ManufacturingEnquiryProvider({
             pageName={pageName}
             pageUrl={pageUrl}
             submitLabel="Request a Quote"
+            submitAction={submitAction}
           />
         </div>
       </Modal>

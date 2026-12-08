@@ -18,17 +18,16 @@ function StatSlot({
   active: boolean;
 }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const autoplayRef = useRef(Autoplay({ delay: interval }));
+  const [autoplay] = useState(() => Autoplay({ delay: interval }));
   const rotates = items.length > 1;
 
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: rotates }, rotates ? [autoplayRef.current] : []);
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: rotates }, rotates ? [autoplay] : []);
 
   useEffect(() => {
     if (!rotates) return;
-    const autoplay = autoplayRef.current;
     if (active) autoplay.play();
     else autoplay.stop();
-  }, [rotates, active]);
+  }, [rotates, active, autoplay]);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;

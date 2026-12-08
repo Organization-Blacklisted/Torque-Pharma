@@ -9,7 +9,10 @@ import parsePhoneNumber from "libphonenumber-js/min";
 import "react-phone-number-input/style.css";
 import { FormField, FormInput, FormTextarea } from "@/components/ui/Form";
 import { SplitButton } from "@/components/ui/SplitButton";
-import { submitThirdPartyManufacturingEnquiry } from "@/lib/actions/third-party-manufacturing";
+import {
+  submitThirdPartyManufacturingEnquiry,
+  type ThirdPartyManufacturingPayload,
+} from "@/lib/actions/third-party-manufacturing";
 
 // ─── Schema ───────────────────────────────────────────────────────────────────
 
@@ -60,6 +63,9 @@ interface ThirdPartyManufacturingFormProps {
   pageName: string;
   pageUrl: string;
   submitLabel: string;
+  /** Defaults to the shared `/form/third-party-manufacturing` endpoint — pass a
+   * different server action for a page with its own dedicated form endpoint. */
+  submitAction?: (payload: ThirdPartyManufacturingPayload) => Promise<{ success: boolean; error?: string }>;
 }
 
 export default function ThirdPartyManufacturingForm({
@@ -68,6 +74,7 @@ export default function ThirdPartyManufacturingForm({
   pageName,
   pageUrl,
   submitLabel,
+  submitAction = submitThirdPartyManufacturingEnquiry,
 }: ThirdPartyManufacturingFormProps) {
   const [isSuccess, setIsSuccess] = useState(false);
   const [serverError, setServerError] = useState("");
@@ -88,7 +95,7 @@ export default function ThirdPartyManufacturingForm({
   const onSubmit = async (data: FormValues) => {
     setServerError("");
     const parsed = parsePhoneNumber(data.phone);
-    const result = await submitThirdPartyManufacturingEnquiry({
+    const result = await submitAction({
       page_name: pageName,
       page_url: pageUrl,
       full_name: data.fullName,
