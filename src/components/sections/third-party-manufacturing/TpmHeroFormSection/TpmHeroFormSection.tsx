@@ -39,7 +39,7 @@ export default function TpmHeroFormSection({ hero, form, pageName, pageUrl, subm
                   )
                 )}
                 {hero.secondaryButton && (
-                  <SplitButton href={hero.secondaryButton.href} external={hero.secondaryButton.external} variant="secondary">
+                  <SplitButton href={hero.secondaryButton.href} external={hero.secondaryButton.external} variant="primary">
                     {hero.secondaryButton.label}
                   </SplitButton>
                 )}
