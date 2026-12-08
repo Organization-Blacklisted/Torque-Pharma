@@ -10,7 +10,7 @@ import ManufacturingProcessSection from "@/components/sections/manufacturing/Man
 import ExmQualityChecklistSection from "@/components/sections/export-manufacturing/ExmQualityChecklistSection";
 import FaqSection from "@/components/sections/shared/FaqSection";
 import CtaSection from "@/components/sections/shared/CtaSection";
-import ScrollToFormButton from "@/components/sections/third-party-manufacturing/TpmHeroFormSection/ScrollToFormButton";
+import ManufacturingEnquiryProvider, { EnquiryTriggerButton } from "@/components/ui/ManufacturingEnquiryModal";
 import Container from "@/components/layouts/Container";
 import Section from "@/components/layouts/Section";
 
@@ -34,7 +34,7 @@ export default async function ThirdPartyManufacturingPage() {
     await getThirdPartyManufacturingPage();
 
   return (
-    <>
+    <ManufacturingEnquiryProvider pageName={PAGE_NAME} pageUrl={PAGE_URL}>
       <TpmHeroFormSection hero={hero} form={form} pageName={PAGE_NAME} pageUrl={PAGE_URL} />
 
       <Section spacing="none" className="mt-[60px] mb-[var(--spacing-section)] lg:mt-[120px]">
@@ -48,7 +48,7 @@ export default async function ThirdPartyManufacturingPage() {
       <WhyJoinSection
         {...whiteLabel}
         className="mx-2"
-        buttonOverride={whiteLabel.button && <ScrollToFormButton>{whiteLabel.button.label}</ScrollToFormButton>}
+        buttonOverride={whiteLabel.button && <EnquiryTriggerButton>{whiteLabel.button.label}</EnquiryTriggerButton>}
       />
 
       <Section>
@@ -63,14 +63,14 @@ export default async function ThirdPartyManufacturingPage() {
 
       <ExmQualityChecklistSection
         {...quality}
-        buttonOverride={quality.button && <ScrollToFormButton>{quality.button.label}</ScrollToFormButton>}
+        buttonOverride={quality.button && <EnquiryTriggerButton>{quality.button.label}</EnquiryTriggerButton>}
       />
 
       <FaqSection {...faq} />
 
       <CtaSection eyebrow={cta.eyebrow} title={cta.title}>
-        <ScrollToFormButton variant="secondary">{cta.button.label}</ScrollToFormButton>
+        <EnquiryTriggerButton variant="secondary">{cta.button.label}</EnquiryTriggerButton>
       </CtaSection>
-    </>
+    </ManufacturingEnquiryProvider>
   );
 }
