@@ -12,7 +12,7 @@ export default function ExmCapabilitiesSection({
   items,
   className = "",
 }: ExmCapabilitiesSectionProps) {
-  const containerSize = items.length === 3 || items.length === 4 ? "wide" : "standard";
+  const containerSize = items.length === 3 || items.length === 4 || items.length === 5 ? "wide" : "standard";
   // A lone card is centred at the width one card would take in the 2-column layout,
   // instead of sitting in the left half of an otherwise empty grid.
   const gridColsClass =
@@ -22,9 +22,17 @@ export default function ExmCapabilitiesSection({
         ? "sm:grid-cols-2 lg:grid-cols-3 sm:max-lg:[&>*:last-child]:col-span-2 sm:max-lg:[&>*:last-child]:mx-auto sm:max-lg:[&>*:last-child]:w-[calc(50%-var(--spacing-gutter)/2)]"
         : items.length === 4
           ? "sm:grid-cols-2 lg:grid-cols-4"
-          : "sm:grid-cols-2";
+          : items.length === 5
+            ? // 3 cards on the first row, 2 centred below (6-col grid, every card spans 2).
+              // On tablet it is 2 columns with the lone last card centred.
+              "sm:grid-cols-2 lg:grid-cols-6 lg:[&>*]:col-span-2 lg:[&>*:nth-child(4)]:col-start-2 sm:max-lg:[&>*:last-child]:col-span-2 sm:max-lg:[&>*:last-child]:mx-auto sm:max-lg:[&>*:last-child]:w-[calc(50%-var(--spacing-gutter)/2)]"
+            : "sm:grid-cols-2";
   const imageAspectClass =
-    items.length === 3 ? "aspect-[544/330]" : items.length === 4 ? "aspect-[402/330]" : "aspect-[650/330]";
+    items.length === 3 || items.length === 5
+      ? "aspect-[544/330]"
+      : items.length === 4
+        ? "aspect-[402/330]"
+        : "aspect-[650/330]";
 
   return (
     <Section className={className}>
